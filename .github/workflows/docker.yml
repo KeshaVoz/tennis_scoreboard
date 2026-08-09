@@ -72,6 +72,11 @@ jobs:
         allowed_origins='["http://localhost", "http://localhost:8080"]' \
         python -m pytest app/tests/ -v -s
     
+    
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx-action@v3
+
+
     - name: Build and push app
       uses: docker/build-push-action@v6
       with:
