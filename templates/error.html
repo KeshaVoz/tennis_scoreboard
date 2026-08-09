@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tennis Scoreboard | Error</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<header class="header">
+    <section class="nav-header">
+        <div class="brand">
+            <div class="nav-toggle">
+                <img src="/static/images/menu.png" alt="Logo" class="logo">
+            </div>
+            <span class="logo-text">TennisScoreboard</span>
+        </div>
+        <div>
+            <nav class="nav-links">
+                <a class="nav-link" href="/">Home</a>
+                <a class="nav-link" href="/matches">Matches</a> 
+            </nav>
+        </div>
+    </section>
+</header>
+<main style="display: flex; justify-content: center; align-items: center; min-height: 70vh; text-align: center;">
+    <div class="container">
+        <h1 style="font-size: 84px; color: #ff4d4d; margin: 0 0 10px 0; font-weight: 700;">{{ status_code }}</h1>
+        <p style="font-size: 22px; font-weight: 500; color: #333; margin: 0 0 30px 0; max-width: 600px; line-height: 1.5;">
+            {{ message }}
+        </p>
+        <a href="/" class="btn-filter" style="text-decoration: none; padding: 12px 24px; display: inline-block;">
+            Return Home
+        </a>
+    </div>
+</main>
+</body>
+</html>

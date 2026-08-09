@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tennis Scoreboard | Finished Matches</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="/static/js/app.js"></script>
+</head>
+<body>
+<header class="header">
+    <section class="nav-header">
+        <div class="brand">
+            <div class="nav-toggle">
+                <img src="/static/images/menu.png" alt="Logo" class="logo">
+            </div>
+            <span class="logo-text">TennisScoreboard</span>
+        </div>
+        <div>
+            <nav class="nav-links">
+                <a class="nav-link" href="/">Home</a>
+                <a class="nav-link" href="/matches">Matches</a>
+            </nav>
+        </div>
+    </section>
+</header>
+<main>
+    <div class="container">
+        <h1>Matches</h1>
+        <div class="input-container">
+            <form method="get" action="/matches" style="display: flex; width: 100%; gap: 10px;">
+                <input 
+                    class="input-filter" 
+                    placeholder="Filter by name" 
+                    type="text" 
+                    name="filter_by_player_name" 
+                    value="{{ filter_name | default('', true) }}" 
+                />
+                <button class="btn-filter" type="submit">Search</button>
+            </form>
+            <div>
+                <a href="/matches">
+                    <button class="btn-filter">Reset Filter</button>
+                </a>
+            </div>
+        </div>
+
+        <table class="table-matches">
+            <tr>
+                <th>Player One</th>
+                <th>Player Two</th>
+                <th>Winner</th>
+            </tr>
+            {% for match in matches %}
+            <tr>
+                <td>{{ match.player1_name }}</td>
+                <td>{{ match.player2_name }}</td>
+                <td><span class="winner-name-td">{{ match.winner_name }}</span></td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        {% if matches %}
+        <div class="pagination">
+            {% if current_page > 1 %}
+                <a class="prev" href="/matches?page={{ current_page - 1 }}&filter_by_player_name={{ filter_name | default('', true) }}"> < </a>
+            {% endif %}
+
+            {% for p in range(1, total_pages + 1) %}
+                <a class="num-page {% if p == current_page %}current{% endif %}" 
+                   href="/matches?page={{ p }}&filter_by_player_name={{ filter_name | default('', true) }}">
+                   {{ p }}
+                </a>
+            {% endfor %}
+
+            {% if current_page < total_pages %}
+                <a class="next" href="/matches?page={{ current_page + 1 }}&filter_by_player_name={{ filter_name | default('', true) }}"> > </a>
+            {% endif %}
+        </div>
+        {% endif %}
+        </div>
+    </div>
+</main>
+<footer>
+    <div class="footer">
+        <p>&copy; Tennis Scoreboard, project from <a href="https://github.io">zhukovsd/java-backend-learning-course</a> roadmap.</p>
+    </div>
+</footer>
+</body>
+</html>

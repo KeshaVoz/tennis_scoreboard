@@ -1,16 +1,25 @@
+from pydantic import BaseModel
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+class DBConfig(BaseModel):
+    HOST: str
+    PORT: int
+    NAME: str
+    USER: str
+    PASSWORD: str
+    URL: str
 
 class Settings(BaseSettings):
-    DB_HOST: str
-    DB_PORT: int
-    DB_NAME: str
-    DB_USER: str
-    DB_PASSWORD: str
+    db: DBConfig
 
-    model_config = SettingsConfigDict(env_file='.env')
+    allowed_origins: list[str]
+
+    model_config = SettingsConfigDict(
+        env_file='.env',
+        env_nested_delimiter="__"
+    )
+
 
 settings = Settings()
 
-DATABASE_URL = f'postgresql+asyncpg://{settings.DB_USER}:{settings.DB_PASSWORD}@{settings.DB_HOST}:{settings.DB_PORT}/{settings.DB_NAME}'
 
