@@ -32,7 +32,7 @@ jobs:
       DB__NAME: tennis_score_db
       DB__USER: postgres
       DB__PASSWORD: postgres
-      DATABASE__URL: postgresql+asyncpg://postgres:postgres@db:5432/tennis_score_db
+      DB__URL: postgresql+asyncpg://postgres:postgres@db:5432/tennis_score_db
       ALLOWED_ORIGINS: '["http://localhost", "http://localhost:8080"]'
     steps:
 
