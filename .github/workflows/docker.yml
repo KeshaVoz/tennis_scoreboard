@@ -27,12 +27,12 @@ jobs:
           --health-retries 5
 
     env:
-      DB__HOST: localhost
-      DB__PORT: 5432
-      DB__NAME: tennis_score_db
-      DB__USER: postgres
-      DB__PASSWORD: postgres
-      DB__URL: postgresql+asyncpg://postgres:postgres@db:5432/tennis_score_db
+      db__HOST: localhost
+      db__PORT: 5432
+      db__NAME: tennis_score_db
+      db__USER: postgres
+      db__PASSWORD: postgres
+      db__URL: postgresql+asyncpg://postgres:postgres@db:5432/tennis_score_db
       ALLOWED_ORIGINS: '["http://localhost", "http://localhost:8080"]'
     steps:
 
