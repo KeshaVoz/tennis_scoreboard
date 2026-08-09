@@ -63,6 +63,13 @@ jobs:
       run: |
         python -m pip install --upgrade pip
         pip install -r requirements.txt
+        
+        DB__HOST=localhost \
+        db__HOST=localhost \
+        DB__URL=postgresql+asyncpg://postgres:postgres@localhost:5432/tennis_score_db \
+        db__URL=postgresql+asyncpg://postgres:postgres@localhost:5432/tennis_score_db \
+        ALLOWED_ORIGINS='["http://localhost", "http://localhost:8080"]' \
+        allowed_origins='["http://localhost", "http://localhost:8080"]' \
         python -m pytest app/tests/ -v -s
     
     - name: Build and push app
