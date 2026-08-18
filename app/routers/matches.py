@@ -33,9 +33,11 @@ async def get_finished_matches(
     filter_by_player_name: Annotated[str | None, Query()] = None,
     match_service: MatchService = Depends(),
 ) -> HTMLResponse:
-    page_data = await match_service.get_filtered_matches(page=page, filter_by_player_name=filter_by_player_name)
+    page_data = await match_service.get_filtered_matches(page=page, filter_by_player_name=filter_by_player_name, limit_on_page=10)
 
     context = page_data.model_dump(by_alias=True)
-
-    return templates.TemplateResponse(request=request, name="matches.html", context=context)
+    response = templates.TemplateResponse(request=request, name="matches.html", context=context)
+    response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+    response.headers["Pragma"] = "no-cache"
+    return response
     

@@ -1,11 +1,11 @@
 from app.schemas.matches import SMatchCreateForm, SMatchCreatedResponse, SMatchGoingResponse, SMatchFinishedResponse, SMatchesFinishedResponse
-from app.schemas.players import SPlayerCreate, SPlayerCreatedResponse
+from app.schemas.players import SPlayerCreate, SPlayerResponse
 from app.schemas.scores import SMatchScore, SPlayerScore
 
 
-__all_ = [
+__all__ = [
     "SPlayerCreate",
-    "SPlayerCreatedResponse",
+    "SPlayerResponse",
     "SMatchScore",
     "SPlayerScore",
     "SMatchCreateForm",
