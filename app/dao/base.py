@@ -15,7 +15,7 @@ class BaseDAO:
         result = await self.session.execute(stmt)
         return result.scalar_one_or_none()
 
-    async def find_one_or_none(self, with_relations: list[str] = None, **filter_by: Any) -> Any | None:
+    async def find_one_or_none(self, with_relations: list[str] | None = None, **filter_by: Any) -> Any | None:
         stmt = select(self.model)
 
         if with_relations:

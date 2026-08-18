@@ -60,3 +60,66 @@ def test_score_service_tiebreak_flow():
     assert score.player2_score.points == 0
     assert is_match_won == False
 
+
+def test_win_set_six_four():
+    score = SMatchScore()
+    score.player1_score.sets = 0
+    score.player1_score.games = 5
+    score.player1_score.points = 40
+    
+    score.player2_score.games = 4
+    score.player2_score.points = 0
+
+    calculator = ScoreService(current_score=score, point_winner="player1")
+    is_match_won = calculator.add_point()
+
+    assert score.player1_score.sets == 1
+    assert score.player1_score.games == 0
+    assert score.player2_score.games == 0
+    assert score.player1_score.points == 0
+    assert is_match_won is False
+
+
+def test_score_seven_five_flow():
+    score = SMatchScore()
+    score.player1_score.games = 5
+    score.player1_score.points = 40
+    score.player2_score.games = 5
+    score.player2_score.points = 0
+
+    calculator1 = ScoreService(current_score=score, point_winner="player1")
+    calculator1.add_point()
+    
+    assert score.player1_score.games == 6
+    assert score.player2_score.games == 5
+    assert score.player1_score.sets == 0 
+    assert score.player1_score.points == 0 
+
+    score.player1_score.points = 40
+
+    calculator2 = ScoreService(current_score=score, point_winner="player1")
+    is_match_won = calculator2.add_point()
+
+    assert score.player1_score.sets == 1
+    assert score.player1_score.games == 0
+    assert score.player2_score.games == 0
+    assert is_match_won is False
+
+
+def test_win_match_two_sets():
+    score = SMatchScore()
+    score.player1_score.sets = 1
+    score.player1_score.games = 5
+    score.player1_score.points = 40
+    
+    score.player2_score.sets = 0
+    score.player2_score.games = 0
+    score.player2_score.points = 0
+
+    calculator = ScoreService(current_score=score, point_winner="player1")
+    is_match_won = calculator.add_point()
+
+    assert score.player1_score.sets == 2
+    assert score.player1_score.games == 6
+    assert score.player2_score.games == 0
+    assert is_match_won is True

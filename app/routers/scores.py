@@ -18,8 +18,12 @@ async def get_match_score_page(
     match_service: MatchService = Depends(),
 )-> HTMLResponse:
     current_match = await match_service.get_current_match(match_id=match_id)
-    context = {"match": current_match.model_dump(by_alias=True)} 
-    return templates.TemplateResponse(request=request, name="match-score.html", context=context)
+    context = {"match": current_match.model_dump(by_alias=True)}
+
+    response = templates.TemplateResponse(request=request, name="match-score.html", context=context)
+    response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+    response.headers["Pragma"] = "no-cache"
+    return response
 
 
 @router.post("/match-score", response_class=RedirectResponse)

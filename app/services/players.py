@@ -4,7 +4,7 @@ from fastapi import status
 from app.dao import PlayerDAO
 from app.exceptions import AppServiceException
 from app.models import Player
-from app.schemas import SPlayerCreatedResponse
+from app.schemas import SPlayerResponse
 
 
 logger = logging.getLogger(__name__)
@@ -26,4 +26,4 @@ class PlayerService:
         else:
             logger.info("Player is found. ID: %s, name: %s", player.id, player.name)
             
-        return SPlayerCreatedResponse.model_validate(player)
+        return SPlayerResponse.model_validate(player)

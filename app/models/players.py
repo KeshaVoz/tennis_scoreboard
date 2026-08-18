@@ -7,7 +7,7 @@ from app.database import Base
 class Player(Base):
     __tablename__ = "players"
 
-    id: Mapped[uuid.UUID] = mapped_column(UUID, primary_key=True, index=True, default=uuid.uuid4)
+    id: Mapped[uuid.UUID] = mapped_column(UUID, primary_key=True, default=uuid.uuid4)
     name: Mapped[str] = mapped_column(String, index=True, nullable=False, unique=True) 
 
     matches_as_player1 = relationship(

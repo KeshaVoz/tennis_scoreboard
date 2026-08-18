@@ -9,7 +9,7 @@ from app.types import PydanticJSON
 class Match(Base):
     __tablename__ = "matches"
 
-    id: Mapped[uuid.UUID] = mapped_column(UUID, primary_key=True, unique=True, nullable=False, index=True, default=uuid.uuid4)
+    id: Mapped[uuid.UUID] = mapped_column(UUID, primary_key=True, default=uuid.uuid4)
     player1_id: Mapped[uuid.UUID] = mapped_column(UUID, ForeignKey("players.id"), nullable=False)
     player2_id: Mapped[uuid.UUID] = mapped_column(UUID, ForeignKey("players.id"), nullable=False)
     winner_id: Mapped[uuid.UUID] = mapped_column(UUID, ForeignKey("players.id"), nullable=True)

@@ -6,7 +6,7 @@ class SPlayerCreate(BaseModel):
     name: str
 
 
-class SPlayerCreatedResponse(BaseModel):
+class SPlayerResponse(BaseModel):
     player_id: uuid.UUID = Field(validation_alias=("id"))
 
     model_config = ConfigDict(from_attributes=True)

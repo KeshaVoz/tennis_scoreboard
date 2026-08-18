@@ -2,6 +2,15 @@
 
 A high-performance tennis scoreboard system with automated CI/CD pipeline.
 
+*   **Project + review BEFORE refactoring:**
+    ```bash
+    git checkout 34c5e30
+    ```
+*   **Project + review AFTER refactoring:**
+    ```bash
+    git checkout 3d8c315
+    ```
+
 ## Quick Start (Local Development)
 
 ### 1. Configure environment variables
